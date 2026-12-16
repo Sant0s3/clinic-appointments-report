@@ -1,0 +1,48 @@
+CLINICCHECK WEEKLY REPORT
+==============================
+
+Rows read: 35
+Valid rows: 35
+Rejected rows: 0
+
+REJECTION REASONS
+
+APPOINTMENTS PER DATE
+2025-02-10: 5
+2025-02-11: 5
+2025-02-12: 5
+2025-02-13: 5
+2025-02-14: 5
+2025-02-15: 5
+2025-02-16: 5
+
+APPOINTMENTS PER DOCTOR
+Ahmed Ali: 10
+Mona Hassan: 8
+Omar Khaled: 8
+Sara Mohamed: 9
+
+APPOINTMENTS PER STATUS
+cancelled: 1
+completed: 26
+no_show: 3
+scheduled: 5
+
+REVENUE PER DEPARTMENT
+cardiology: 7150.00 EGP
+dental: 3350.00 EGP
+general: 2850.00 EGP
+pediatrics: 1450.00 EGP
+
+Total revenue: 14800.00 EGP
+Unique patients: 35
+Busiest date: 2025-02-10
+
+NO-SHOW RATE PER DOCTOR
+Ahmed Ali: 0.0%
+Mona Hassan: 16.7%
+Omar Khaled: 0.0%
+Sara Mohamed: 25.0%
+
+RECONCILIATION
+PASS: valid rows + rejected rows = rows read

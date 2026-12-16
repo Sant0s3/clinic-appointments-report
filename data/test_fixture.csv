@@ -1,0 +1,14 @@
+appointment_id,patient_ref,doctor,department,date,time,duration_min,status,fee_egp
+T001,P101,ahmed ali,general,2025-02-10,08:00,30,completed,350
+T002,P102,sara mohamed,dental,2025-02-10,09:00,45,no_show,0
+T003,P103,mona hassan,pediatrics,2025-02-11,10:00,30,scheduled,200
+T004,P104,omar khaled,cardiology,2025-02-11,11:00,60,completed,1000
+T004,P105,sara mohamed,dental,2025-02-12,12:00,30,completed,500
+T005,INVALID,mona hassan,pediatrics,2025-02-12,13:00,30,completed,300
+T006,P107,ahmed ali,general,2025-02-30,14:00,30,done,350
+T007,P108,omar khaled,cardiology,2025-02-13,07:00,30,completed,900
+T008,P109,sara mohamed,unknown,2025-02-14,15:00,20,scheduled,200
+T009,P110,mona hassan,pediatrics,2025-02-15,16:00,30,completed,-100
+T010,P111,ahmed ali,general,2025-02-16,10:00,30,no_show,0
+T011,P112,ahmed ali,general,2025-02-16,10:00,30,completed,350
+T012,P113,ahmed ali,general,2025-02-16,10:00,30,scheduled,200

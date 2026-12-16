@@ -1,0 +1,36 @@
+appointment_id,patient_ref,doctor,department,date,time,duration_min,status,fee_egp
+A001,P001,ahmed ali,general,2025-02-10,08:00,30,completed,"EGP 350"
+A002,P002,sara mohamed,dental,2025-02-10,09:00,45,completed,"500 EGP"
+A003,P003,ahmed ali,general,2025-02-10,10:00,30,scheduled,200
+A004,P004,mona hassan,pediatrics,2025-02-11,08:30,15,completed,250
+A005,P005,omar khaled,cardiology,2025-02-11,11:00,60,completed,"1,200 EGP"
+A006,P006,sara mohamed,dental,2025-02-11,12:00,30,no_show,0
+A007,P007,ahmed ali,general,2025-02-12,09:00,45,completed,400
+A008,P008,mona hassan,pediatrics,2025-02-12,10:00,30,scheduled,150
+A009,P009,omar khaled,cardiology,2025-02-12,13:00,60,completed,900
+A010,P010,sara mohamed,dental,2025-02-12,14:00,30,cancelled,0
+A011,P011,ahmed ali,general,2025-02-13,08:00,30,completed,350
+A012,P012,mona hassan,pediatrics,2025-02-13,09:30,45,no_show,0
+A013,P013,omar khaled,cardiology,2025-02-13,11:00,60,completed,1100
+A014,P014,sara mohamed,dental,2025-02-13,15:00,30,completed,600
+A015,P015,ahmed ali,general,2025-02-14,10:00,30,scheduled,200
+A016,P016,mona hassan,pediatrics,2025-02-14,11:00,45,completed,300
+A017,P017,omar khaled,cardiology,2025-02-14,12:30,60,completed,1000
+A018,P018,sara mohamed,dental,2025-02-14,16:00,30,no_show,0
+A019,P019,ahmed ali,general,2025-02-15,09:00,30,completed,350
+A020,P020,mona hassan,pediatrics,2025-02-15,10:00,45,scheduled,150
+A021,P021,omar khaled,cardiology,2025-02-15,12:00,60,completed,950
+A022,P022,sara mohamed,dental,2025-02-15,14:00,30,completed,550
+A023,P023,ahmed ali,general,2025-02-16,08:30,30,completed,350
+A024,P024,mona hassan,pediatrics,2025-02-16,10:00,45,completed,300
+A025,P025,omar khaled,cardiology,2025-02-16,13:00,60,scheduled,250
+A026,P026,sara mohamed,dental,2025-02-16,15:00,30,completed,600
+A027,P027,ahmed ali,general,2025-02-10,17:00,30,completed,350
+A028,P028,mona hassan,pediatrics,2025-02-11,18:00,45,completed,300
+A029,P029,omar khaled,cardiology,2025-02-12,19:00,60,completed,1000
+A030,P030,sara mohamed,dental,2025-02-13,20:00,30,completed,550
+A031,P031,ahmed ali,general,2025-02-14,09:00,30,completed,350
+A032,P032,mona hassan,pediatrics,2025-02-15,11:00,45,completed,300
+A033,P033,omar khaled,cardiology,2025-02-16,16:00,60,completed,1000
+A034,P034,sara mohamed,dental,2025-02-10,11:00,30,completed,550
+A035,P035,ahmed ali,general,2025-02-11,14:00,30,completed,350
