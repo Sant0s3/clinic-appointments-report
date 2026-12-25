@@ -42,6 +42,9 @@ ALLOWED_STATUSES = {
 
 ALLOWED_DURATIONS = {15, 30, 45, 60}
 
+# Only these statuses occupy a doctor's time slot.
+BLOCKING_STATUSES = {"scheduled", "completed"}
+
 OPENING_TIME = "08:00"
 CLOSING_TIME = "20:00"
 
