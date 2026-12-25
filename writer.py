@@ -35,7 +35,12 @@ def write_clean_file(clean_rows):
         "fee_egp"
     ]
 
-    write_csv(CLEAN_FILE, fieldnames, clean_rows)
+    formatted = [
+        {**row, "fee_egp": f"{row['fee_egp']:.2f}"}
+        for row in clean_rows
+    ]
+
+    write_csv(CLEAN_FILE, fieldnames, formatted)
 
 
 def write_rejected_file(rejected_rows):
@@ -49,6 +54,16 @@ def write_rejected_file(rejected_rows):
     ]
 
     write_csv(REJECTED_FILE, fieldnames, rejected_rows)
+
+
+def reconciliation_line(report):
+    """Build the line that shows every row was accounted for."""
+    mismatch = report["reconciliation_warning"]
+    state = "MISMATCH" if mismatch else "OK"
+    return (
+        f"Rows read {report['rows_read']} = valid {report['valid_rows']}"
+        f" + rejected {report['rejected_rows']} ({state})"
+    )
 
 
 def write_text_report(report):
@@ -90,7 +105,7 @@ def write_text_report(report):
 
         file.write(f"\nTotal revenue: {report['total_revenue_egp']:.2f} EGP\n")
         file.write(f"Unique patients: {report['unique_patients']}\n")
-        file.write(f"Busiest date: {report['busiest_date']}\n\n")
+        file.write(f"Busiest date: {report['busiest_date'] or 'n/a'}\n\n")
 
         file.write("NO-SHOW RATE PER DOCTOR\n")
 
@@ -102,10 +117,7 @@ def write_text_report(report):
 
         file.write("\nRECONCILIATION\n")
 
-        if report["reconciliation_warning"]:
-            file.write(report["reconciliation_warning"] + "\n")
-        else:
-            file.write("PASS: valid rows + rejected rows = rows read\n")
+        file.write(reconciliation_line(report) + "\n")
 
 
 def write_json_report(report):
@@ -113,7 +125,7 @@ def write_json_report(report):
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     with open(REPORT_JSON_FILE, "w", encoding="utf-8") as file:
-        json.dump(report, file, indent=4, ensure_ascii=False)
+        json.dump(report, file, indent=2, ensure_ascii=False)
 
 
 def write_outputs(clean_rows, rejected_rows, report):

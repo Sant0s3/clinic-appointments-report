@@ -49,6 +49,8 @@ def run():
         print(f"Rows read: {report['rows_read']}")
         print(f"Valid rows: {report['valid_rows']}")
         print(f"Rejected rows: {report['rejected_rows']}")
+        if report["reconciliation_warning"]:
+            print(f"WARNING: {report['reconciliation_warning']}")
         print("Output files saved in the output folder.")
 
     except (FileNotFoundError, ValueError) as error:
