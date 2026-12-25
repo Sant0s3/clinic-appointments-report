@@ -6,8 +6,10 @@ from config import (
     OPENING_TIME,
     CLOSING_TIME,
     WEEK_START,
-    WEEK_END
+    WEEK_END,
+    BLOCKING_STATUSES
 )
+from dates import is_valid_date
 
 
 def normalize_row(row):
@@ -15,10 +17,10 @@ def normalize_row(row):
     cleaned = {}
 
     for key, value in row.items():
+        if key is None:  # extra cells beyond the header are ignored
+            continue
         cleaned[key] = str(value or "").strip()
 
-    cleaned["appointment_id"] = cleaned["appointment_id"].strip()
-    cleaned["patient_ref"] = cleaned["patient_ref"].strip()
     cleaned["doctor"] = " ".join(cleaned["doctor"].split()).title()
     cleaned["department"] = cleaned["department"].lower()
     cleaned["status"] = cleaned["status"].lower()
@@ -26,133 +28,128 @@ def normalize_row(row):
     return cleaned
 
 
-def is_valid_date(date_text):
-    """Check whether a date is a valid YYYY-MM-DD calendar date."""
-    parts = date_text.split("-")
+def check_id(row, seen_ids):
+    """The ID must exist and not repeat an accepted row's ID."""
+    if not row["appointment_id"]:
+        return "MISSING_ID"
+    if row["appointment_id"] in seen_ids:
+        return "DUPLICATE_ID"
+    return None
 
-    if len(parts) != 3:
+
+def check_patient_ref(row):
+    """The reference must be P followed by digits."""
+    ref = row["patient_ref"]
+    if ref.startswith("P") and ref[1:].isdecimal():
+        return None
+    return "BAD_PATIENT_REF"
+
+
+def check_doctor(row):
+    """A doctor name is required."""
+    return None if row["doctor"] else "MISSING_DOCTOR"
+
+
+def check_department(row):
+    """The department must be one the clinic has."""
+    if row["department"] in ALLOWED_DEPARTMENTS:
+        return None
+    return "UNKNOWN_DEPARTMENT"
+
+
+def check_date(row):
+    """The date must be real and inside the report week."""
+    if not is_valid_date(row["date"]):
+        return "BAD_DATE"
+    if not WEEK_START <= row["date"] <= WEEK_END:
+        return "DATE_OUTSIDE_WEEK"
+    return None
+
+
+def is_valid_time(text):
+    """Check for a real 24-hour time written as HH:MM."""
+    parts = text.split(":")
+    if [len(part) for part in parts] != [2, 2]:
         return False
-
-    year, month, day = parts
-
-    if not (len(year) == 4 and len(month) == 2 and len(day) == 2):
+    if not all(part.isdecimal() for part in parts):
         return False
+    return int(parts[0]) <= 23 and int(parts[1]) <= 59
 
-    if not (year.isdigit() and month.isdigit() and day.isdigit()):
-        return False
 
-    year = int(year)
-    month = int(month)
-    day = int(day)
+def check_time(row):
+    """The time must be real and within clinic hours."""
+    if not is_valid_time(row["time"]):
+        return "BAD_TIME"
+    if not OPENING_TIME <= row["time"] <= CLOSING_TIME:
+        return "OUTSIDE_HOURS"
+    return None
 
-    if month < 1 or month > 12:
-        return False
 
-    days_per_month = {
-        1: 31, 2: 29, 3: 31, 4: 30,
-        5: 31, 6: 30, 7: 31, 8: 31,
-        9: 30, 10: 31, 11: 30, 12: 31
-    }
+def check_duration(row):
+    """Convert the duration to an int and check it is allowed."""
+    try:
+        duration = int(row["duration_min"].lower().replace("min", "").strip())
+    except ValueError:
+        return "BAD_DURATION"
+    if duration not in ALLOWED_DURATIONS:
+        return "BAD_DURATION"
+    row["duration_min"] = duration
+    return None
 
-    return 1 <= day <= days_per_month[month]
+
+def check_status(row):
+    """The status must be a known one."""
+    return None if row["status"] in ALLOWED_STATUSES else "UNKNOWN_STATUS"
+
+
+def check_fee(row):
+    """Convert the fee; completed visits must charge more than zero."""
+    text = row["fee_egp"].upper().replace("EGP", "").replace(",", "").strip()
+    try:
+        fee = float(text)
+    except ValueError:
+        return "BAD_FEE"
+    # This comparison is also False for "nan" and "inf".
+    if not 0 <= fee < float("inf"):
+        return "BAD_FEE"
+    if row["status"] == "completed" and fee == 0:
+        return "BAD_FEE"
+    row["fee_egp"] = fee
+    return None
+
+
+def slot_of(row):
+    """A slot is one doctor at one date and start time."""
+    return (row["doctor"], row["date"], row["time"])
+
+
+def check_slot(row, booked_slots):
+    """A blocking appointment cannot reuse a booked slot."""
+    if row["status"] in BLOCKING_STATUSES and slot_of(row) in booked_slots:
+        return "DOUBLE_BOOKING"
+    return None
 
 
 def validate_row(row, seen_ids, booked_slots):
-    """Validate an appointment and return all its rejection reasons."""
-    reasons = []
+    """Run every rule and return all rejection reasons."""
+    results = [
+        check_id(row, seen_ids),
+        check_patient_ref(row),
+        check_doctor(row),
+        check_department(row),
+        check_date(row),
+        check_time(row),
+        check_duration(row),
+        check_status(row),
+        check_fee(row),
+        check_slot(row, booked_slots),
+    ]
+    reasons = [code for code in results if code]
 
-    appointment_id = row["appointment_id"]
-    patient_ref = row["patient_ref"]
-    doctor = row["doctor"]
-    department = row["department"]
-    date = row["date"]
-    time = row["time"]
-    status = row["status"]
-
-    if not appointment_id:
-        reasons.append("MISSING_ID")
-    elif appointment_id in seen_ids:
-        reasons.append("DUPLICATE_ID")
-
-    if not (
-        len(patient_ref) >= 2
-        and patient_ref.startswith("P")
-        and patient_ref[1:].isdigit()
-    ):
-        reasons.append("BAD_PATIENT_REF")
-
-    if not doctor:
-        reasons.append("MISSING_DOCTOR")
-
-    if department not in ALLOWED_DEPARTMENTS:
-        reasons.append("UNKNOWN_DEPARTMENT")
-
-    date_is_valid = is_valid_date(date)
-
-    if not date_is_valid:
-        reasons.append("BAD_DATE")
-    elif date < WEEK_START or date > WEEK_END:
-        reasons.append("DATE_OUTSIDE_WEEK")
-
-    time_is_valid = (
-        len(time) == 5
-        and time[2] == ":"
-        and time[:2].isdigit()
-        and time[3:].isdigit()
-        and 0 <= int(time[:2]) <= 23
-        and 0 <= int(time[3:]) <= 59
-    )
-
-    if not time_is_valid:
-        reasons.append("BAD_TIME")
-    elif time < OPENING_TIME or time > CLOSING_TIME:
-        reasons.append("OUTSIDE_HOURS")
-
-    try:
-        duration = int(row["duration_min"].replace(" min", "").strip())
-
-        if duration not in ALLOWED_DURATIONS:
-            reasons.append("BAD_DURATION")
-        else:
-            row["duration_min"] = duration
-
-    except ValueError:
-        reasons.append("BAD_DURATION")
-
-    if status not in ALLOWED_STATUSES:
-        reasons.append("UNKNOWN_STATUS")
-
-    try:
-        fee_text = (
-            row["fee_egp"]
-            .upper()
-            .replace("EGP", "")
-            .replace(",", "")
-            .strip()
-        )
-        fee = float(fee_text)
-
-        if fee < 0 or (status == "completed" and fee <= 0):
-            reasons.append("BAD_FEE")
-        else:
-            row["fee_egp"] = fee
-
-    except ValueError:
-        reasons.append("BAD_FEE")
-
-    slot = (doctor, date, time)
-
-    if (
-        time_is_valid
-        and status in {"scheduled", "completed"}
-        and slot in booked_slots
-    ):
-        reasons.append("DOUBLE_BOOKING")
-
+    # Only accepted rows reserve an ID or a time slot.
     if not reasons:
-        seen_ids.add(appointment_id)
-
-        if status in {"scheduled", "completed"}:
-            booked_slots.add(slot)
+        seen_ids.add(row["appointment_id"])
+        if row["status"] in BLOCKING_STATUSES:
+            booked_slots.add(slot_of(row))
 
     return reasons
