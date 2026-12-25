@@ -6,18 +6,28 @@ from config import FIXTURE_FILE
 
 
 # Expected results calculated manually before running the test.
-EXPECTED_VALID_ROWS = 6
-EXPECTED_REJECTED_ROWS = 7
-EXPECTED_REVENUE = 1700.00
+EXPECTED_ROWS_READ = 23
+EXPECTED_VALID_ROWS = 7
+EXPECTED_REJECTED_ROWS = 16
+EXPECTED_REVENUE = 2000.00
+EXPECTED_DEPARTMENT_REVENUE = {
+    "general": 700.00,
+    "cardiology": 1000.00,
+    "pediatrics": 300.00
+}
 EXPECTED_REASONS = {
-    "BAD_PATIENT_REF": 1,
+    "MISSING_ID": 1,
     "DUPLICATE_ID": 1,
-    "BAD_DATE": 1,
-    "UNKNOWN_STATUS": 1,
-    "OUTSIDE_HOURS": 1,
+    "BAD_PATIENT_REF": 1,
+    "MISSING_DOCTOR": 1,
     "UNKNOWN_DEPARTMENT": 1,
+    "BAD_DATE": 2,
+    "DATE_OUTSIDE_WEEK": 2,
+    "BAD_TIME": 1,
+    "OUTSIDE_HOURS": 3,
     "BAD_DURATION": 1,
-    "BAD_FEE": 1,
+    "UNKNOWN_STATUS": 1,
+    "BAD_FEE": 2,
     "DOUBLE_BOOKING": 1
 }
 EXPECTED_AHMED_NO_SHOW_RATE = 33.3
@@ -71,6 +81,18 @@ def run_checks():
     )
 
     results = []
+
+    results.append(check_result(
+        "Rows read",
+        report["rows_read"],
+        EXPECTED_ROWS_READ
+    ))
+
+    results.append(check_result(
+        "Revenue per department",
+        report["revenue_per_department"],
+        EXPECTED_DEPARTMENT_REVENUE
+    ))
 
     results.append(check_result(
         "Valid rows",
