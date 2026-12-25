@@ -1,43 +1,57 @@
 {
-    "rows_read": 35,
-    "valid_rows": 35,
-    "rejected_rows": 0,
-    "rejection_reasons": {},
-    "appointments_per_date": {
-        "2025-02-10": 5,
-        "2025-02-11": 5,
-        "2025-02-12": 5,
-        "2025-02-13": 5,
-        "2025-02-14": 5,
-        "2025-02-15": 5,
-        "2025-02-16": 5
-    },
-    "appointments_per_doctor": {
-        "Ahmed Ali": 10,
-        "Sara Mohamed": 9,
-        "Mona Hassan": 8,
-        "Omar Khaled": 8
-    },
-    "appointments_per_status": {
-        "completed": 26,
-        "scheduled": 5,
-        "no_show": 3,
-        "cancelled": 1
-    },
-    "revenue_per_department": {
-        "general": 2850.0,
-        "dental": 3350.0,
-        "pediatrics": 1450.0,
-        "cardiology": 7150.0
-    },
-    "total_revenue_egp": 14800.0,
-    "unique_patients": 35,
-    "busiest_date": "2025-02-10",
-    "no_show_rate_per_doctor": {
-        "Ahmed Ali": 0.0,
-        "Sara Mohamed": 25.0,
-        "Mona Hassan": 16.7,
-        "Omar Khaled": 0.0
-    },
-    "reconciliation_warning": null
+  "rows_read": 48,
+  "valid_rows": 35,
+  "rejected_rows": 13,
+  "rejection_reasons": {
+    "MISSING_ID": 1,
+    "DUPLICATE_ID": 1,
+    "BAD_PATIENT_REF": 1,
+    "MISSING_DOCTOR": 1,
+    "UNKNOWN_DEPARTMENT": 1,
+    "BAD_DATE": 1,
+    "DATE_OUTSIDE_WEEK": 1,
+    "BAD_TIME": 1,
+    "OUTSIDE_HOURS": 1,
+    "BAD_DURATION": 1,
+    "UNKNOWN_STATUS": 1,
+    "BAD_FEE": 1,
+    "DOUBLE_BOOKING": 1
+  },
+  "appointments_per_date": {
+    "2025-02-10": 5,
+    "2025-02-11": 5,
+    "2025-02-12": 5,
+    "2025-02-13": 5,
+    "2025-02-14": 5,
+    "2025-02-15": 5,
+    "2025-02-16": 5
+  },
+  "appointments_per_doctor": {
+    "Ahmed Ali": 10,
+    "Sara Mohamed": 9,
+    "Mona Hassan": 8,
+    "Omar Khaled": 8
+  },
+  "appointments_per_status": {
+    "completed": 26,
+    "scheduled": 5,
+    "no_show": 3,
+    "cancelled": 1
+  },
+  "revenue_per_department": {
+    "general": 2850.0,
+    "dental": 3350.0,
+    "pediatrics": 1450.0,
+    "cardiology": 7150.0
+  },
+  "total_revenue_egp": 14800.0,
+  "unique_patients": 35,
+  "busiest_date": "2025-02-10",
+  "no_show_rate_per_doctor": {
+    "Ahmed Ali": 0.0,
+    "Sara Mohamed": 25.0,
+    "Mona Hassan": 16.7,
+    "Omar Khaled": 0.0
+  },
+  "reconciliation_warning": null
 }

@@ -1,11 +1,24 @@
 CLINICCHECK WEEKLY REPORT
 ==============================
 
-Rows read: 35
+Rows read: 48
 Valid rows: 35
-Rejected rows: 0
+Rejected rows: 13
 
 REJECTION REASONS
+BAD_DATE: 1
+BAD_DURATION: 1
+BAD_FEE: 1
+BAD_PATIENT_REF: 1
+BAD_TIME: 1
+DATE_OUTSIDE_WEEK: 1
+DOUBLE_BOOKING: 1
+DUPLICATE_ID: 1
+MISSING_DOCTOR: 1
+MISSING_ID: 1
+OUTSIDE_HOURS: 1
+UNKNOWN_DEPARTMENT: 1
+UNKNOWN_STATUS: 1
 
 APPOINTMENTS PER DATE
 2025-02-10: 5
@@ -45,4 +58,4 @@ Omar Khaled: 0.0%
 Sara Mohamed: 25.0%
 
 RECONCILIATION
-PASS: valid rows + rejected rows = rows read
+Rows read 48 = valid 35 + rejected 13 (OK)
