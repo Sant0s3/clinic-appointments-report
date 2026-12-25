@@ -1,7 +1,6 @@
 
-from datetime import date, timedelta
-
 from config import WEEK_START, WEEK_END
+from dates import dates_between
 
 
 def build_report(clean_rows, rejected_rows, rows_read):
@@ -27,13 +26,8 @@ def build_report(clean_rows, rejected_rows, rows_read):
                 report["rejection_reasons"].get(reason, 0) + 1
             )
 
-    start = date.fromisoformat(WEEK_START)
-    end = date.fromisoformat(WEEK_END)
-
-    current = start
-    while current <= end:
-        report["appointments_per_date"][current.isoformat()] = 0
-        current += timedelta(days=1)
+    for day in dates_between(WEEK_START, WEEK_END):
+        report["appointments_per_date"][day] = 0
 
     doctor_counts = {}
     doctor_no_shows = {}
@@ -85,7 +79,7 @@ def build_report(clean_rows, rejected_rows, rows_read):
         report["total_revenue_egp"], 2
     )
 
-    if report["appointments_per_date"]:
+    if clean_rows:
         report["busiest_date"] = max(
             report["appointments_per_date"],
             key=report["appointments_per_date"].get
