@@ -1,12 +1,12 @@
 appointment_id,patient_ref,doctor,department,date,time,duration_min,status,fee_egp
 A001,P001,ahmed ali,general,2025-02-10,08:00,30,completed,"EGP 350"
 A002,P002,sara mohamed,dental,2025-02-10,09:00,45,completed,"500 EGP"
-A003,P003,ahmed ali,general,2025-02-10,10:00,30,scheduled,200
+A003,P003,  AHMED   ALI ,General,2025-02-10,10:00,30,scheduled,200
 A004,P004,mona hassan,pediatrics,2025-02-11,08:30,15,completed,250
 A005,P005,omar khaled,cardiology,2025-02-11,11:00,60,completed,"1,200 EGP"
 A006,P006,sara mohamed,dental,2025-02-11,12:00,30,no_show,0
 A007,P007,ahmed ali,general,2025-02-12,09:00,45,completed,400
-A008,P008,mona hassan,pediatrics,2025-02-12,10:00,30,scheduled,150
+A008,P008,Mona Hassan, PEDIATRICS ,2025-02-12,10:00,30 min, Scheduled,150
 A009,P009,omar khaled,cardiology,2025-02-12,13:00,60,completed,900
 A010,P010,sara mohamed,dental,2025-02-12,14:00,30,cancelled,0
 A011,P011,ahmed ali,general,2025-02-13,08:00,30,completed,350
@@ -34,3 +34,16 @@ A032,P032,mona hassan,pediatrics,2025-02-15,11:00,45,completed,300
 A033,P033,omar khaled,cardiology,2025-02-16,16:00,60,completed,1000
 A034,P034,sara mohamed,dental,2025-02-10,11:00,30,completed,550
 A035,P035,ahmed ali,general,2025-02-11,14:00,30,completed,350
+,P036,ahmed ali,general,2025-02-11,15:00,30,scheduled,200
+A001,P037,ahmed ali,general,2025-02-11,16:00,30,scheduled,200
+A038,38,sara mohamed,dental,2025-02-12,11:00,30,scheduled,200
+A039,P039,,dental,2025-02-12,12:00,30,scheduled,200
+A040,P040,mona hassan,dermatology,2025-02-13,12:00,30,scheduled,200
+A041,P041,mona hassan,pediatrics,13/02/2025,13:00,30,scheduled,200
+A042,P042,omar khaled,cardiology,2025-02-18,10:00,60,scheduled,900
+A043,P043,omar khaled,cardiology,2025-02-14,2pm,60,scheduled,900
+A044,P044,sara mohamed,dental,2025-02-14,21:30,30,scheduled,200
+A045,P045,sara mohamed,dental,2025-02-15,16:00,half hour,scheduled,200
+A046,P046,ahmed ali,general,2025-02-15,17:00,30,done,350
+A047,P047,ahmed ali,general,2025-02-15,18:00,30,completed,free
+A048,P048,Ahmed Ali,general,2025-02-10,08:00,30,scheduled,200
